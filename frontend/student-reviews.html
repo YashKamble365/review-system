@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit a Review - UniSach</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="css/reviews.css">
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+    </div>
+    <div class="review-container">
+        <div class="review-header">
+            <a href="index.html" class="logo">UniSach</a>
+            <h1>Submit Your Anonymous Review</h1>
+            <p>Your feedback helps thousands of students make better decisions.</p>
+        </div>
+        <form class="review-form">
+            <!-- Step 1: Category Selection -->
+            <div class="form-section">
+                <h2 class="form-section-title">
+                    <span class="step-number">1</span> What are you reviewing?
+                </h2>
+                <div class="form-group">
+                    <label for="review-category">Select a Category</label>
+                    <select id="review-category">
+                        <option value="institute">Institute / Department</option>
+                        <option value="placements">Placements</option>
+                        <option value="campus-life">Campus Life</option>
+                        <option value="infrastructure">Infrastructure</option>
+                        <option value="faculty">Faculty</option>
+                    </select>
+                </div>
+                <!-- Dynamic Fields Container -->
+                <div id="dynamic-fields">
+                    <!-- Faculty Selection -->
+                    <div class="form-group dynamic-section" id="faculty-selection" style="display: none;">
+                        <label for="faculty-member">Select a Faculty Member</label>
+                        <select id="faculty-member">
+                            <option value="1">Dr. Priya Sharma (Computer Science)</option>
+                            <option value="2">Prof. Rajesh Kumar (Mechanical)</option>
+                        </select>
+                    </div>
+
+                    <!-- Institute / Department Fields -->
+                    <div class="dynamic-section" id="institute-fields">
+                        <div class="sub-rating-group"><label>Curriculum & Coursework</label><div class="star-rating"><input type="radio" id="id-rate1-5" name="institute-curriculum" value="5"/><label for="id-rate1-5" class="fas fa-star"></label><input type="radio" id="id-rate1-4" name="institute-curriculum" value="4"/><label for="id-rate1-4" class="fas fa-star"></label><input type="radio" id="id-rate1-3" name="institute-curriculum" value="3"/><label for="id-rate1-3" class="fas fa-star"></label><input type="radio" id="id-rate1-2" name="institute-curriculum" value="2"/><label for="id-rate1-2" class="fas fa-star"></label><input type="radio" id="id-rate1-1" name="institute-curriculum" value="1"/><label for="id-rate1-1" class="fas fa-star"></label></div></div>
+                        <div class="sub-rating-group"><label>Administration & Support</label><div class="star-rating"><input type="radio" id="id-rate2-5" name="institute-admin" value="5"/><label for="id-rate2-5" class="fas fa-star"></label><input type="radio" id="id-rate2-4" name="institute-admin" value="4"/><label for="id-rate2-4" class="fas fa-star"></label><input type="radio" id="id-rate2-3" name="institute-admin" value="3"/><label for="id-rate2-3" class="fas fa-star"></label><input type="radio" id="id-rate2-2" name="institute-admin" value="2"/><label for="id-rate2-2" class="fas fa-star"></label><input type="radio" id="id-rate2-1" name="institute-admin" value="1"/><label for="id-rate2-1" class="fas fa-star"></label></div></div>
+                        <div class="sub-rating-group"><label>Exam & Grading System</label><div class="star-rating"><input type="radio" id="id-rate3-5" name="institute-exams" value="5"/><label for="id-rate3-5" class="fas fa-star"></label><input type="radio" id="id-rate3-4" name="institute-exams" value="4"/><label for="id-rate3-4" class="fas fa-star"></label><input type="radio" id="id-rate3-3" name="institute-exams" value="3"/><label for="id-rate3-3" class="fas fa-star"></label><input type="radio" id="id-rate3-2" name="institute-exams" value="2"/><label for="id-rate3-2" class="fas fa-star"></label><input type="radio" id="id-rate3-1" name="institute-exams" value="1"/><label for="id-rate3-1" class="fas fa-star"></label></div></div>
+                        <div class="sub-rating-group"><label>Value for Money</label><div class="star-rating"><input type="radio" id="id-rate4-5" name="institute-value" value="5"/><label for="id-rate4-5" class="fas fa-star"></label><input type="radio" id="id-rate4-4" name="institute-value" value="4"/><label for="id-rate4-4" class="fas fa-star"></label><input type="radio" id="id-rate4-3" name="institute-value" value="3"/><label for="id-rate4-3" class="fas fa-star"></label><input type="radio" id="id-rate4-2" name="institute-value" value="2"/><label for="id-rate4-2" class="fas fa-star"></label><input type="radio" id="id-rate4-1" name="institute-value" value="1"/><label for="id-rate4-1" class="fas fa-star"></label></div></div>
+                        <div class="sub-rating-group"><label>Career Opportunities</label><div class="star-rating"><input type="radio" id="id-rate5-5" name="institute-career" value="5"/><label for="id-rate5-5" class="fas fa-star"></label><input type="radio" id="id-rate5-4" name="institute-career" value="4"/><label for="id-rate5-4" class="fas fa-star"></label><input type="radio" id="id-rate5-3" name="institute-career" value="3"/><label for="id-rate5-3" class="fas fa-star"></label><input type="radio" id="id-rate5-2" name="institute-career" value="2"/><label for="id-rate5-2" class="fas fa-star"></label><input type="radio" id="id-rate5-1" name="institute-career" value="1"/><label for="id-rate5-1" class="fas fa-star"></label></div></div>
+                    </div>
+
+                    <!-- Placements Fields -->
+                    <div class="dynamic-section" id="placements-fields" style="display: none;">
+                        <div class="sub-rating-group"><label>Quality of Roles Offered</label><div class="star-rating"><input type="radio" id="p-rate1-5" name="placements-roles" value="5"/><label for="p-rate1-5" class="fas fa-star"></label><input type="radio" id="p-rate1-4" name="placements-roles" value="4"/><label for="p-rate1-4" class="fas fa-star"></label><input type="radio" id="p-rate1-3" name="placements-roles" value="3"/><label for="p-rate1-3" class="fas fa-star"></label><input type="radio" id="p-rate1-2" name="placements-roles" value="2"/><label for="p-rate1-2" class="fas fa-star"></label><input type="radio" id="p-rate1-1" name="placements-roles" value="1"/><label for="p-rate1-1" class="fas fa-star"></label></div></div>
+                        <div class="sub-rating-group"><label>Salary Packages</label><div class="star-rating"><input type="radio" id="p-rate2-5" name="placements-salary" value="5"/><label for="p-rate2-5" class="fas fa-star"></label><input type="radio" id="p-rate2-4" name="placements-salary" value="4"/><label for="p-rate2-4" class="fas fa-star"></label><input type="radio" id="p-rate2-3" name="placements-salary" value="3"/><label for="p-rate2-3" class="fas fa-star"></label><input type="radio" id="p-rate2-2" name="placements-salary" value="2"/><label for="p-rate2-2" class="fas fa-star"></label><input type="radio" id="p-rate2-1" name="placements-salary" value="1"/><label for="p-rate2-1" class="fas fa-star"></label></div></div>
+                        <div class="sub-rating-group"><label>Internship Opportunities</label><div class="star-rating"><input type="radio" id="p-rate3-5" name="placements-internships" value="5"/><label for="p-rate3-5" class="fas fa-star"></label><input type="radio" id="p-rate3-4" name="placements-internships" value="4"/><label for="p-rate3-4" class="fas fa-star"></label><input type="radio" id="p-rate3-3" name="placements-internships" value="3"/><label for="p-rate3-3" class="fas fa-star"></label><input type="radio" id="p-rate3-2" name="placements-internships" value="2"/><label for="p-rate3-2" class="fas fa-star"></label><input type="radio" id="p-rate3-1" name="placements-internships" value="1"/><label for="p-rate3-1" class="fas fa-star"></label></div></div>
+                        <div class="sub-rating-group"><label>Placement Support</label><div class="star-rating"><input type="radio" id="p-rate4-5" name="placements-support" value="5"/><label for="p-rate4-5" class="fas fa-star"></label><input type="radio" id="p-rate4-4" name="placements-support" value="4"/><label for="p-rate4-4" class="fas fa-star"></label><input type="radio" id="p-rate4-3" name="placements-support" value="3"/><label for="p-rate4-3" class="fas fa-star"></label><input type="radio" id="p-rate4-2" name="placements-support" value="2"/><label for="p-rate4-2" class="fas fa-star"></label><input type="radio" id="p-rate4-1" name="placements-support" value="1"/><label for="p-rate4-1" class="fas fa-star"></label></div></div>
+                        <div class="sub-rating-group"><label>Alumni Network</label><div class="star-rating"><input type="radio" id="p-rate5-5" name="placements-alumni" value="5"/><label for="p-rate5-5" class="fas fa-star"></label><input type="radio" id="p-rate5-4" name="placements-alumni" value="4"/><label for="p-rate5-4" class="fas fa-star"></label><input type="radio" id="p-rate5-3" name="placements-alumni" value="3"/><label for="p-rate5-3" class="fas fa-star"></label><input type="radio" id="p-rate5-2" name="placements-alumni" value="2"/><label for="p-rate5-2" class="fas fa-star"></label><input type="radio" id="p-rate5-1" name="placements-alumni" value="1"/><label for="p-rate5-1" class="fas fa-star"></label></div></div>
+                    </div>
+
+                    <!-- Campus Life Fields -->
+                    <div class="dynamic-section" id="campus-life-fields" style="display: none;">
+                        <div class="sub-rating-group"><label>Events & Fests</label><div class="star-rating"><input type="radio" id="cl-rate1-5" name="campus-events" value="5"/><label for="cl-rate1-5" class="fas fa-star"></label><input type="radio" id="cl-rate1-4" name="campus-events" value="4"/><label for="cl-rate1-4" class="fas fa-star"></label><input type="radio" id="cl-rate1-3" name="campus-events" value="3"/><label for="cl-rate1-3" class="fas fa-star"></label><input type="radio" id="cl-rate1-2" name="campus-events" value="2"/><label for="cl-rate1-2" class="fas fa-star"></label><input type="radio" id="cl-rate1-1" name="campus-events" value="1"/><label for="cl-rate1-1" class="fas fa-star"></label></div></div>
+                        <div class="sub-rating-group"><label>Clubs & Societies</label><div class="star-rating"><input type="radio" id="cl-rate2-5" name="campus-clubs" value="5"/><label for="cl-rate2-5" class="fas fa-star"></label><input type="radio" id="cl-rate2-4" name="campus-clubs" value="4"/><label for="cl-rate2-4" class="fas fa-star"></label><input type="radio" id="cl-rate2-3" name="campus-clubs" value="3"/><label for="cl-rate2-3" class="fas fa-star"></label><input type="radio" id="cl-rate2-2" name="campus-clubs" value="2"/><label for="cl-rate2-2" class="fas fa-star"></label><input type="radio" id="cl-rate2-1" name="campus-clubs" value="1"/><label for="cl-rate2-1" class="fas fa-star"></label></div></div>
+                        <div class="sub-rating-group"><label>Hostel Life & Food</label><div class="star-rating"><input type="radio" id="cl-rate3-5" name="campus-hostel" value="5"/><label for="cl-rate3-5" class="fas fa-star"></label><input type="radio" id="cl-rate3-4" name="campus-hostel" value="4"/><label for="cl-rate3-4" class="fas fa-star"></label><input type="radio" id="cl-rate3-3" name="campus-hostel" value="3"/><label for="cl-rate3-3" class="fas fa-star"></label><input type="radio" id="cl-rate3-2" name="campus-hostel" value="2"/><label for="cl-rate3-2" class="fas fa-star"></label><input type="radio" id="cl-rate3-1" name="campus-hostel" value="1"/><label for="cl-rate3-1" class="fas fa-star"></label></div></div>
+                        <div class="sub-rating-group"><label>Student Diversity</label><div class="star-rating"><input type="radio" id="cl-rate4-5" name="campus-diversity" value="5"/><label for="cl-rate4-5" class="fas fa-star"></label><input type="radio" id="cl-rate4-4" name="campus-diversity" value="4"/><label for="cl-rate4-4" class="fas fa-star"></label><input type="radio" id="cl-rate4-3" name="campus-diversity" value="3"/><label for="cl-rate4-3" class="fas fa-star"></label><input type="radio" id="cl-rate4-2" name="campus-diversity" value="2"/><label for="cl-rate4-2" class="fas fa-star"></label><input type="radio" id="cl-rate4-1" name="campus-diversity" value="1"/><label for="cl-rate4-1" class="fas fa-star"></label></div></div>
+                        <div class="sub-rating-group"><label>Safety & Security</label><div class="star-rating"><input type="radio" id="cl-rate5-5" name="campus-safety" value="5"/><label for="cl-rate5-5" class="fas fa-star"></label><input type="radio" id="cl-rate5-4" name="campus-safety" value="4"/><label for="cl-rate5-4" class="fas fa-star"></label><input type="radio" id="cl-rate5-3" name="campus-safety" value="3"/><label for="cl-rate5-3" class="fas fa-star"></label><input type="radio" id="cl-rate5-2" name="campus-safety" value="2"/><label for="cl-rate5-2" class="fas fa-star"></label><input type="radio" id="cl-rate5-1" name="campus-safety" value="1"/><label for="cl-rate5-1" class="fas fa-star"></label></div></div>
+                    </div>
+                    
+                    <!-- Infrastructure Fields -->
+                    <div class="dynamic-section" id="infrastructure-fields" style="display: none;">
+                        <div class="sub-rating-group"><label>Classrooms & Labs</label><div class="star-rating"><input type="radio" id="i-rate1-5" name="infra-labs" value="5"/><label for="i-rate1-5" class="fas fa-star"></label><input type="radio" id="i-rate1-4" name="infra-labs" value="4"/><label for="i-rate1-4" class="fas fa-star"></label><input type="radio" id="i-rate1-3" name="infra-labs" value="3"/><label for="i-rate1-3" class="fas fa-star"></label><input type="radio" id="i-rate1-2" name="infra-labs" value="2"/><label for="i-rate1-2" class="fas fa-star"></label><input type="radio" id="i-rate1-1" name="infra-labs" value="1"/><label for="i-rate1-1" class="fas fa-star"></label></div></div>
+                        <div class="sub-rating-group"><label>Library</label><div class="star-rating"><input type="radio" id="i-rate2-5" name="infra-library" value="5"/><label for="i-rate2-5" class="fas fa-star"></label><input type="radio" id="i-rate2-4" name="infra-library" value="4"/><label for="i-rate2-4" class="fas fa-star"></label><input type="radio" id="i-rate2-3" name="infra-library" value="3"/><label for="i-rate2-3" class="fas fa-star"></label><input type="radio" id="i-rate2-2" name="infra-library" value="2"/><label for="i-rate2-2" class="fas fa-star"></label><input type="radio" id="i-rate2-1" name="infra-library" value="1"/><label for="i-rate2-1" class="fas fa-star"></label></div></div>
+                        <div class="sub-rating-group"><label>Sports Facilities</label><div class="star-rating"><input type="radio" id="i-rate3-5" name="infra-sports" value="5"/><label for="i-rate3-5" class="fas fa-star"></label><input type="radio" id="i-rate3-4" name="infra-sports" value="4"/><label for="i-rate3-4" class="fas fa-star"></label><input type="radio" id="i-rate3-3" name="infra-sports" value="3"/><label for="i-rate3-3" class="fas fa-star"></label><input type="radio" id="i-rate3-2" name="infra-sports" value="2"/><label for="i-rate3-2" class="fas fa-star"></label><input type="radio" id="i-rate3-1" name="infra-sports" value="1"/><label for="i-rate3-1" class="fas fa-star"></label></div></div>
+                        <div class="sub-rating-group"><label>Canteen / Mess</label><div class="star-rating"><input type="radio" id="i-rate4-5" name="infra-canteen" value="5"/><label for="i-rate4-5" class="fas fa-star"></label><input type="radio" id="i-rate4-4" name="infra-canteen" value="4"/><label for="i-rate4-4" class="fas fa-star"></label><input type="radio" id="i-rate4-3" name="infra-canteen" value="3"/><label for="i-rate4-3" class="fas fa-star"></label><input type="radio" id="i-rate4-2" name="infra-canteen" value="2"/><label for="i-rate4-2" class="fas fa-star"></label><input type="radio" id="i-rate4-1" name="infra-canteen" value="1"/><label for="i-rate4-1" class="fas fa-star"></label></div></div>
+                        <div class="sub-rating-group"><label>Campus WiFi</label><div class="star-rating"><input type="radio" id="i-rate5-5" name="infra-wifi" value="5"/><label for="i-rate5-5" class="fas fa-star"></label><input type="radio" id="i-rate5-4" name="infra-wifi" value="4"/><label for="i-rate5-4" class="fas fa-star"></label><input type="radio" id="i-rate5-3" name="infra-wifi" value="3"/><label for="i-rate5-3" class="fas fa-star"></label><input type="radio" id="i-rate5-2" name="infra-wifi" value="2"/><label for="i-rate5-2" class="fas fa-star"></label><input type="radio" id="i-rate5-1" name="infra-wifi" value="1"/><label for="i-rate5-1" class="fas fa-star"></label></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Overall Rating -->
+            <div class="form-section">
+                <h2 class="form-section-title">
+                     <span class="step-number">2</span> What's your overall rating?
+                </h2>
+                <div class="star-rating">
+                    <input type="radio" id="5-stars" name="rating" value="5" /><label for="5-stars" class="fas fa-star"></label>
+                    <input type="radio" id="4-stars" name="rating" value="4" /><label for="4-stars" class="fas fa-star"></label>
+                    <input type="radio" id="3-stars" name="rating" value="3" /><label for="3-stars" class="fas fa-star"></label>
+                    <input type="radio" id="2-stars" name="rating" value="2" /><label for="2-stars" class="fas fa-star"></label>
+                    <input type="radio" id="1-star" name="rating" value="1" /><label for="1-star" class="fas fa-star"></label>
+                </div>
+            </div>
+
+            <!-- Attachment Section -->
+            <div class="form-section" id="attachment-section" style="display: none;">
+                 <h2 class="form-section-title">
+                     <span class="step-number">3</span> Add attachments (Optional)
+                </h2>
+                <div class="form-group">
+                    <label for="attachments">Share images or videos of campus or infrastructure</label>
+                    <div class="attachment-dropzone" id="dropzone">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag & drop files here or click to browse</p>
+                    </div>
+                    <input type="file" id="attachments" multiple hidden>
+                </div>
+            </div>
+
+            <!-- Step 4: Student Status -->
+            <div class="form-section">
+                <h2 class="form-section-title">
+                     <span class="step-number">4</span> What is your status?
+                </h2>
+                <div class="status-options">
+                    <input type="radio" id="current-student" name="student-status" value="current" checked>
+                    <label for="current-student"><i class="fas fa-user-graduate"></i> Current Student</label>
+                    
+                    <input type="radio" id="alumnus" name="student-status" value="alumnus">
+                    <label for="alumnus"><i class="fas fa-graduation-cap"></i> Alumnus</label>
+                </div>
+            </div>
+            
+            <!-- Step 5: Final Comments -->
+             <div class="form-section">
+                <h2 class="form-section-title">
+                     <span class="step-number">5</span> Any other comments? (Optional)
+                </h2>
+                <div class="form-group">
+                    <label for="review-text">Share any additional thoughts</label>
+                    <textarea id="review-text" placeholder="Is there anything else you'd like to share?"></textarea>
+                </div>
+            </div>
+
+
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-paper-plane"></i> Submit Review Anonymously
+            </button>
+        </form>
+    </div>
+
+    <!-- External Script -->
+    <script src="js/reviews.js"></script>
+
+</body>
+</html>

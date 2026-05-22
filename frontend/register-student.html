@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration - UniSach</title>
+    <!-- Google Fonts, Font Awesome, and CSS links -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/auth.css">
+    
+    <style>
+        /* This single, highly specific rule fixes the label overlap issue
+           without conflicting with your existing auth.css styles. */
+        .student-auth-page .form-group select:disabled + label {
+            top: -1rem;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body class="student-auth-page">
+    <div class="auth-container">
+        <div class="form-panel">
+            <a href="index.html" class="logo">UniSach</a>
+            <h1 class="form-title">Create Your Student Account</h1>
+            <p class="form-subtitle">Join the community and make your voice heard.</p>
+            <form id="student-register-form">
+                <div class="form-group">
+                    <input type="text" id="full-name" placeholder="Full Name" required>
+                    <label for="full-name">Full Name</label>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Email Address" required>
+                    <label for="email">Email Address</label>
+                </div>
+                <div class="form-group">
+                    <select id="institute" required>
+                         <option value="" disabled selected></option>
+                         <!-- Options will be populated by auth.js -->
+                    </select>
+                    <label for="institute">Your Institute</label>
+                </div>
+                <div class="form-group">
+                    <select id="department" required disabled>
+                         <option value="" disabled selected></option>
+                         <!-- Options will be populated dynamically -->
+                    </select>
+                    <label for="department">Your Department</label>
+                </div>
+                 <div class="form-group">
+                    <select id="year" required>
+                         <option value="" disabled selected></option>
+                         <option value="First Year">First Year</option>
+                         <option value="Second Year">Second Year</option>
+                         <option value="Third Year">Third Year</option>
+                         <option value="Fourth Year">Fourth Year</option>
+                    </select>
+                    <label for="year">Your Year</label>
+                </div>
+                
+                <!-- === NEW: Added Semester Dropdown === -->
+                <div class="form-group">
+                    <select id="semester" required>
+                         <option value="" disabled selected></option>
+                         <option value="Sem 1">Sem 1</option>
+                         <option value="Sem 2">Sem 2</option>
+                         <option value="Sem 3">Sem 3</option>
+                         <option value="Sem 4">Sem 4</option>
+                         <option value="Sem 5">Sem 5</option>
+                         <option value="Sem 6">Sem 6</option>
+                         <option value="Sem 7">Sem 7</option>
+                         <option value="Sem 8">Sem 8</option>
+                    </select>
+                    <label for="semester">Your Semester</label>
+                </div>
+                
+                <div class="form-group password-wrapper">
+                    <input type="password" id="password" placeholder="Create Password" required>
+                    <label for="password">Create Password</label>
+                    <button type="button" class="password-toggle">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Sign Up
+                </button>
+            </form>
+            <div class="form-footer">
+                <p>Already have an account? <a href="login.html">Login here</a></p>
+            </div>
+        </div>
+    </div>
+    <script src="js/auth.js"></script>
+</body>
+</html>

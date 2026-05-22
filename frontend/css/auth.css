@@ -1,0 +1,589 @@
+/* ==========================================================================
+   Base and Shared Styles
+   ========================================================================== */
+   :root {
+    /* Palette */
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #60a5fa;
+    --accent-violet: #a78bfa;
+    --text-dark: #0f172a;
+    --text-light: #475569;
+    --text-muted: #9ca3af;
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --border: #e2e8f0;
+    --gradient: linear-gradient(135deg, var(--accent-violet) 0%, var(--primary-light) 50%, var(--primary) 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* --- Animations --- */
+@keyframes float {
+    0% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+    100% { transform: translateY(-40px) translateX(30px) rotate(20deg); }
+}
+
+@keyframes gradient-animation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
+/* ==========================================================================
+   Institute Registration Page Styles
+   ========================================================================== */
+body.institute-auth-page {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--bg-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative;
+    padding: 2rem 0; 
+}
+
+.institute-auth-page .animated-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.institute-auth-page .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.6;
+}
+
+.institute-auth-page .blob1 {
+    width: 400px; height: 400px;
+    background: var(--accent-violet);
+    top: -150px; left: -150px;
+    animation: float 20s infinite alternate;
+}
+
+.institute-auth-page .blob2 {
+    width: 300px; height: 300px;
+    background: var(--primary-light);
+    bottom: -100px; right: -100px;
+    animation: float 25s infinite alternate;
+}
+
+.institute-auth-page .auth-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    max-width: 1100px;
+    width: 95%;
+    background: var(--bg-secondary);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1;
+}
+
+.institute-auth-page .info-panel {
+    background: var(--gradient);
+    color: white;
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.institute-auth-page .info-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: white;
+    text-decoration: none;
+}
+
+.institute-auth-page .info-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+}
+
+.institute-auth-page .feature-highlight {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.institute-auth-page .feature-highlight-icon {
+    font-size: 1.5rem;
+    opacity: 0.8;
+    padding-top: 5px;
+}
+
+.institute-auth-page .feature-highlight h4 {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.institute-auth-page .feature-highlight p {
+    font-size: 0.95rem;
+    opacity: 0.9;
+    line-height: 1.5;
+}
+
+.institute-auth-page .info-testimonial {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.institute-auth-page .info-testimonial blockquote {
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.institute-auth-page .info-testimonial cite {
+    display: block;
+    margin-top: 1rem;
+    font-style: normal;
+}
+
+.institute-auth-page .cite-name {
+    font-weight: 600;
+    display: block;
+}
+
+.institute-auth-page .cite-title {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.institute-auth-page .form-panel {
+    padding: 4rem;
+    overflow-y: auto;
+}
+
+.institute-auth-page .form-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+.institute-auth-page .form-subtitle {
+    color: var(--text-light);
+    margin-bottom: 2.5rem;
+}
+
+.institute-auth-page .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.institute-auth-page .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-light);
+}
+
+.institute-auth-page .form-group input,
+.institute-auth-page .form-group textarea {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: #f8fafc;
+}
+
+.institute-auth-page .form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.institute-auth-page .form-group input:focus,
+.institute-auth-page .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    background-color: #fff;
+}
+
+/* NEW: Custom File Upload Styles */
+.institute-auth-page .file-upload-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #f8fafc;
+}
+
+.institute-auth-page .file-upload-label:hover {
+    border-color: var(--primary);
+}
+
+.institute-auth-page .file-upload-label i {
+    color: var(--primary);
+}
+
+
+.institute-auth-page .form-section-title {
+    font-weight: 600;
+    color: var(--primary);
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+.institute-auth-page .password-wrapper {
+    position: relative;
+}
+
+.institute-auth-page .password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+
+.institute-auth-page .btn {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 1.05rem;
+    margin-top: 1rem;
+}
+
+.institute-auth-page .btn-primary {
+    background: var(--gradient);
+    color: white;
+    box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.3);
+}
+
+.institute-auth-page .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px 0 rgba(37, 99, 235, 0.4);
+    filter: brightness(1.1);
+}
+
+.institute-auth-page .form-footer {
+    text-align: center;
+    margin-top: 2rem;
+    color: var(--text-light);
+}
+
+.institute-auth-page .form-footer a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+
+/* ==========================================================================
+   Student & Login Page Styles
+   ========================================================================== */
+
+body.student-auth-page,
+body.login-page {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative;
+    padding: 2rem;
+    background: var(--gradient);
+    background-size: 200% 200%;
+    animation: gradient-animation 15s ease infinite;
+    color: white;
+}
+
+.student-auth-page .auth-container,
+.login-page .auth-container {
+    width: 100%;
+    max-width: 500px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), inset 0 0 1px 1px rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+}
+
+.student-auth-page .form-panel,
+.login-page .form-panel {
+    padding: 3rem 4rem;
+    text-align: center;
+}
+
+.student-auth-page .logo,
+.login-page .logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.student-auth-page .form-title,
+.login-page .form-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.student-auth-page .form-subtitle,
+.login-page .form-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 2.5rem;
+}
+
+.student-auth-page .form-group,
+.login-page .form-group {
+    position: relative;
+    margin-bottom: 2.5rem;
+    text-align: left;
+}
+
+.student-auth-page .form-group input,
+.login-page .form-group input,
+.student-auth-page .form-group select,
+.login-page .form-group select {
+    width: 100%;
+    padding: 0.8rem 0;
+    border: none;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    font-size: 1rem;
+    background-color: transparent;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+    color: white;
+    border-radius: 0;
+}
+
+.student-auth-page .form-group select,
+.login-page .form-group select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0 center;
+    padding-right: 1.5rem;
+}
+
+.student-auth-page .form-group select option,
+.login-page .form-group select option {
+    background-color: #2c3e50;
+}
+
+.student-auth-page .form-group input:focus,
+.login-page .form-group input:focus,
+.student-auth-page .form-group select:focus,
+.login-page .form-group select:focus {
+    outline: none;
+    border-bottom-color: white;
+}
+
+.student-auth-page .form-group label,
+.login-page .form-group label {
+    position: absolute;
+    top: 0.8rem;
+    left: 0;
+    color: rgba(255, 255, 255, 0.7);
+    transition: all 0.3s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.student-auth-page .form-group input:focus + label,
+.student-auth-page .form-group input:not(:placeholder-shown) + label,
+.login-page .form-group input:focus + label,
+.login-page .form-group input:not(:placeholder-shown) + label,
+.student-auth-page .form-group select:focus + label,
+.student-auth-page .form-group select:valid + label,
+.login-page .form-group select:focus + label,
+.login-page .form-group select:valid + label {
+    top: -1rem;
+    font-size: 0.8rem;
+    color: white;
+}
+
+.student-auth-page .form-group input::placeholder,
+.login-page .form-group input::placeholder {
+    color: transparent;
+}
+
+.student-auth-page .password-wrapper,
+.login-page .password-wrapper {
+    position: relative;
+}
+
+.student-auth-page .password-toggle,
+.login-page .password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.7);
+    z-index: 2;
+}
+
+.student-auth-page .btn,
+.login-page .btn {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 1.05rem;
+    margin-top: 1.5rem;
+}
+
+.student-auth-page .btn-primary,
+.login-page .btn-primary {
+    background: white;
+    color: var(--primary);
+    box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.1);
+}
+
+.student-auth-page .btn-primary:hover,
+.login-page .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px 0 rgba(0, 0, 0, 0.15);
+}
+
+.student-auth-page .form-footer,
+.login-page .form-footer {
+    text-align: center;
+    margin-top: 2rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.student-auth-page .form-footer a,
+.login-page .form-footer a {
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+
+/* --- RESPONSIVE for both pages --- */
+@media (max-width: 992px) {
+    .institute-auth-page .auth-container {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        margin: 2rem;
+    }
+    .institute-auth-page .info-panel {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .institute-auth-page body {
+        display: block;
+        padding: 0;
+        align-items: flex-start;
+    }
+    .institute-auth-page .auth-container {
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+        width: 100%;
+        min-height: 100vh;
+    }
+    .institute-auth-page .form-panel {
+        padding: 2rem;
+    }
+    .institute-auth-page .info-panel {
+        display: flex;
+        padding: 2rem;
+        justify-content: flex-start;
+    }
+    .institute-auth-page .info-testimonial {
+        display: none;
+    }
+
+    body.student-auth-page, body.login-page {
+        padding: 0;
+        align-items: flex-start;
+    }
+    .student-auth-page .auth-container,
+    .login-page .auth-container {
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+        width: 100%;
+        min-height: 100vh;
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border: none;
+        background: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+    .student-auth-page .form-panel,
+    .login-page .form-panel {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 24px;
+        padding: 2.5rem;
+    }
+}

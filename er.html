@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review System ER Diagram</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 10px;
+            background-color: #f5f5f5;
+            overflow: hidden;
+            height: 100vh;
+        }
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            height: 98vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin: 5px 0 10px 0;
+            font-size: 20px;
+        }
+        .content-layout {
+            display: flex;
+            height: calc(100vh - 80px);
+            gap: 15px;
+        }
+        .diagram-section {
+            flex: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #fafafa;
+            border-radius: 8px;
+            padding: 10px;
+            overflow: hidden;
+        }
+        .mermaid {
+            transform: scale(0.75);
+            transform-origin: center;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .info-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .legend {
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            border-left: 4px solid #007bff;
+        }
+        .legend h3 {
+            margin: 0 0 8px 0;
+            color: #333;
+            font-size: 14px;
+        }
+        .legend ul {
+            margin: 5px 0;
+            padding-left: 15px;
+        }
+        .legend li {
+            margin: 3px 0;
+            font-size: 11px;
+        }
+        .entities-summary {
+            flex: 1;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+            overflow-y: auto;
+        }
+        .entities-summary h4 {
+            margin: 0 0 8px 0;
+            color: #007bff;
+            font-size: 14px;
+        }
+        .entities-grid {
+            display: grid;
+            gap: 6px;
+        }
+        .entity-item {
+            padding: 6px 8px;
+            background-color: white;
+            border: 1px solid #e9ecef;
+            border-radius: 3px;
+            font-size: 11px;
+            line-height: 1.3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Review System ER Diagram</h1>
+
+        <div class="content-layout">
+            <div class="diagram-section">
+                <div class="mermaid">
+                    erDiagram
+                        USERS ||--o{ REVIEWS : submits
+                        USERS {
+                            ObjectId _id PK
+                            string name
+                            string email UK
+                            string password
+                            string role "student|institute_admin|super_admin"
+                            ObjectId institute_id FK "null for super_admin"
+                            string department "for students"
+                            string year "for students"
+                            string semester "for students"
+                            boolean isVerified "for students"
+                            date createdAt
+                        }
+
+                        INSTITUTES ||--|{ DEPARTMENTS : has
+                        INSTITUTES ||--|{ FACULTY : has
+                        INSTITUTES ||--|{ USERS : employs
+                        INSTITUTES ||--o{ REVIEWS : receives
+                        INSTITUTES {
+                            ObjectId _id PK
+                            string name UK
+                            string location
+                            string website
+                            string description
+                            string logoUrl
+                            string status "pending|approved|rejected"
+                            number averageRating
+                            number totalReviews
+                            date createdAt
+                        }
+
+                        DEPARTMENTS ||--o{ REVIEWS : "categorized under"
+                        DEPARTMENTS ||--o{ FACULTY : "belongs to"
+                        DEPARTMENTS {
+                            ObjectId _id PK
+                            string name
+                            ObjectId institute_id FK
+                            date createdAt
+                        }
+
+                        FACULTY ||--o{ REVIEWS : "reviewed for"
+                        FACULTY {
+                            ObjectId _id PK
+                            string name
+                            string department
+                            string year
+                            string semester
+                            string subject
+                            ObjectId institute_id FK
+                            date createdAt
+                        }
+
+                        REVIEWS ||--o{ REVIEW_VOTES : "voted on"
+                        REVIEWS {
+                            ObjectId _id PK
+                            ObjectId studentId FK
+                            ObjectId instituteId FK
+                            string category
+                            object ratings
+                            number overallRating
+                            string studentStatus
+                            string reviewText
+                            ObjectId departmentId FK "optional"
+                            ObjectId facultyId FK "optional"
+                            boolean isAnonymous
+                            boolean isVerified
+                            string status "published|draft"
+                            number helpful
+                            number notHelpful
+                            date createdAt
+                            date updatedAt
+                        }
+
+                        REVIEW_VOTES {
+                            ObjectId _id PK
+                            ObjectId reviewId FK
+                            ObjectId userId FK
+                            string action "helpful|notHelpful"
+                            date createdAt
+                        }
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="legend">
+                    <h3>Legend</h3>
+                    <ul>
+                        <li><strong>PK:</strong> Primary Key</li>
+                        <li><strong>FK:</strong> Foreign Key</li>
+                        <li><strong>UK:</strong> Unique Key</li>
+                        <li><strong>||--||</strong>: One-to-One</li>
+                        <li><strong>||--|{</strong>: One-to-Many</li>
+                        <li><strong>||--o{</strong>: One-to-Many (opt)</li>
+                        <li><strong>}o--o{</strong>: Many-to-Many</li>
+                    </ul>
+                </div>
+
+                <div class="entities-summary">
+                    <h4>Entities Summary</h4>
+                    <div class="entities-grid">
+                        <div class="entity-item"><strong>Users:</strong> students, institute_admins, super_admins</div>
+                        <div class="entity-item"><strong>Institutes:</strong> educational institutions</div>
+                        <div class="entity-item"><strong>Departments:</strong> academic departments</div>
+                        <div class="entity-item"><strong>Faculty:</strong> teaching staff</div>
+                        <div class="entity-item"><strong>Reviews:</strong> student feedback</div>
+                        <div class="entity-item"><strong>Review Votes:</strong> helpfulness voting</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            er: {
+                useMaxWidth: true,
+                entityPadding: 15,
+                stroke: 'gray',
+                fill: 'white',
+                fontSize: 14
+            }
+        });
+    </script>
+</body>
+</html>

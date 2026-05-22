@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institute Registration - UniSach</title>
+    <!-- Google Fonts, Font Awesome, and CSS links -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="institute-auth-page">
+    <div class="animated-bg">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+    </div>
+    <div class="auth-container">
+        <div class="info-panel">
+            <div>
+                <a href="index.html" class="info-logo">UniSach</a>
+                <h1 class="info-title">The Partner Portal for Educational Excellence</h1>
+                <div class="feature-highlight">
+                    <div class="feature-highlight-icon"><i class="fas fa-chart-line"></i></div>
+                    <div>
+                        <h4>Data-Driven Decisions</h4>
+                        <p>Access AI-powered analytics to understand student sentiment and make informed improvements.</p>
+                    </div>
+                </div>
+                <div class="feature-highlight">
+                    <div class="feature-highlight-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div>
+                        <h4>Unfiltered & Anonymous</h4>
+                        <p>Receive genuine, unfiltered feedback through a platform that guarantees student anonymity.</p>
+                    </div>
+                </div>
+                <div class="feature-highlight">
+                    <div class="feature-highlight-icon"><i class="fas fa-bullhorn"></i></div>
+                    <div>
+                        <h4>Enhance Your Reputation</h4>
+                        <p>Showcase your commitment to student satisfaction and attract top-tier talent.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="info-testimonial">
+                <blockquote>"UniSach has given us an invaluable, unfiltered channel to hear our students. The insights have directly influenced our strategy for campus improvement."</blockquote>
+                <cite><span class="cite-name">Dr. Ananya Sharma</span><span class="cite-title">Dean of Academics, Premier University</span></cite>
+            </div>
+        </div>
+        <div class="form-panel">
+            <h2 class="form-title">Register Your Institute</h2>
+            <p class="form-subtitle">Get listed on UniSach and start gathering valuable student feedback.</p>
+            <!-- UPDATED: Added the missing form ID -->
+            <form id="institute-register-form">
+                <h3 class="form-section-title">Institute Details</h3>
+                <div class="form-group">
+                    <label for="institute-name">Institute Name</label>
+                    <input type="text" id="institute-name" placeholder="e.g., Indian Institute of Technology, Bombay" required>
+                </div>
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" placeholder="e.g., Mumbai, Maharashtra" required>
+                </div>
+                <div class="form-group">
+                    <label for="website">Official Website</label>
+                    <input type="url" id="website" placeholder="e.g., https://www.iitb.ac.in" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">Brief Description</label>
+                    <textarea id="description" placeholder="A short paragraph about your institute." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Institute Logo</label>
+                    <label for="logo-upload" class="file-upload-label">
+                        <i class="fas fa-upload"></i>
+                        <span id="file-name-display">Upload Logo Image</span>
+                    </label>
+                    <input type="file" id="logo-upload" accept="image/png, image/jpeg" hidden>
+                </div>
+
+                <h3 class="form-section-title">Administrator Details</h3>
+                <div class="form-group">
+                    <label for="admin-name">Your Full Name</label>
+                    <input type="text" id="admin-name" placeholder="e.g., Anjali Sharma" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Your Official Email</label>
+                    <input type="email" id="email" placeholder="you@institute.edu" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Create Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" placeholder="••••••••" required>
+                        <button type="button" class="password-toggle">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Submit for Verification
+                </button>
+            </form>
+            <div class="form-footer">
+                <p>Already have an account? <a href="login.html">Login here</a></p>
+            </div>
+        </div>
+    </div>
+    <script src="js/auth.js"></script>
+</body>
+</html>

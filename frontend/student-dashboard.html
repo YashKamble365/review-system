@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - UniSach</title>
+    <!-- Links -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/student-dashboard.css">
+</head>
+<body class="student-dashboard-page">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo logo-full">UniSach</a>
+            <a href="index.html" class="logo logo-collapsed">US</a>
+        </div>
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                        <i class="fas fa-tachometer-alt"></i> <span class="nav-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#reviews" class="nav-link" data-page="reviews">
+                        <i class="fas fa-pen-alt"></i> <span class="nav-text">Reviews</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#profile" class="nav-link" data-page="profile">
+                        <i class="fas fa-user-circle"></i> <span class="nav-text">Profile</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar"></div>
+                <div class="user-info">
+                    <h4 id="student-name-sidebar"></h4>
+                    <p id="student-institute-sidebar"></p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Welcome Page -->
+        <section id="dashboard" class="page active">
+            <div class="page-header">
+                <h1 class="page-title">Welcome, <span id="student-name-header">Student</span>!</h1>
+                <button class="btn btn-primary" id="write-review-btn">
+                    <i class="fas fa-plus"></i> Write a Review
+                </button>
+            </div>
+            <div class="card-grid">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <span class="stat-card-title">Reviews Submitted</span>
+                        <i class="fas fa-pen-nib stat-card-icon"></i>
+                    </div>
+                    <p class="stat-card-value" id="reviews-count">0</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <span class="stat-card-title">Pending Reviews</span>
+                        <i class="fas fa-clock stat-card-icon"></i>
+                    </div>
+                    <p class="stat-card-value" id="pending-count">0</p>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h3>Quick Actions</h3>
+                <div class="actions-grid">
+                    <div class="action-card">
+                        <i class="fas fa-pen-alt"></i>
+                        <h4>Write Review</h4>
+                        <p>Share your feedback about courses and faculty</p>
+                        <button class="btn btn-primary" onclick="showPage('reviews')">Get Started</button>
+                    </div>
+                    <div class="action-card">
+                        <i class="fas fa-chart-bar"></i>
+                        <h4>View Analytics</h4>
+                        <p>See your review statistics and trends</p>
+                        <button class="btn btn-secondary" onclick="showPage('reviews')">View Reviews</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Page -->
+        <section id="reviews" class="page">
+            <div class="page-header">
+                <h1 class="page-title">Submit & View Reviews</h1>
+                <button class="btn btn-primary" id="write-review-btn"><i class="fas fa-plus"></i> Write a New Review</button>
+            </div>
+
+            <!-- === NEW: Pending Reviews Section === -->
+            <div class="table-container" style="margin-bottom: 2rem;">
+                <div class="table-header">
+                    <h2 class="table-title">Pending Reviews</h2>
+                </div>
+                <div id="pending-reviews-container">
+                     <p style="padding: 1.5rem; text-align: center; color: var(--text-muted);">You have no pending reviews.</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h2 class="table-title">My Past Reviews</h2>
+                </div>
+                <div id="past-reviews-container">
+                     <p style="padding: 1.5rem; text-align: center; color: var(--text-muted);">You haven't submitted any reviews yet.</p>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Profile Page -->
+        <section id="profile" class="page">
+            <div class="page-header">
+                <h1 class="page-title">My Profile</h1>
+                <button class="btn btn-secondary" id="refresh-profile-btn">
+                    <i class="fas fa-sync-alt"></i> Refresh Data
+                </button>
+            </div>
+            <div class="profile-container">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar" id="profile-avatar"></div>
+                        <h2 id="profile-name"></h2>
+                        <p id="profile-email"></p>
+                    </div>
+                    <div class="profile-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Institute</span>
+                            <span class="detail-value" id="profile-institute"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Department</span>
+                            <span class="detail-value" id="profile-department"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Year</span>
+                            <span class="detail-value" id="profile-year"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Semester</span>
+                            <span class="detail-value" id="profile-semester"></span>
+                        </div>
+                    </div>
+                    <div class="profile-footer">
+                        <button class="btn btn-primary update-profile-btn">Update Profile</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/student-dashboard.js"></script>
+</body>
+</html>

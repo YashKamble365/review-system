@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniSach - Find Genuine College Reviews</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container container">
+            <a href="#" class="logo">UniSach</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#features">How it Works</a></li>
+                <li><a href="register-institute.html">For Institutes</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register-student.html" class="btn btn-primary">Write a Review</a></li>
+            </ul>
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="animated-bg">
+            <div class="blob blob1"></div>
+            <div class="blob blob2"></div>
+        </div>
+        <div class="container hero-content">
+            <h1 class="hero-title">Discover Your Future College with <span class="highlight">Honest Reviews</span></h1>
+            <p class="hero-subtitle">Search from thousands of colleges across India. Get genuine, anonymous feedback from students and alumni to make an informed decision.</p>
+            
+            <div class="search-wrapper">
+                <input type="text" id="search-bar" class="search-bar" placeholder="Search for a college or university...">
+                <button class="search-button" id="search-button"><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="search-results" id="search-results"></div>
+
+            <div class="hero-ctas">
+                <p>Are you an institute? <a href="register-institute.html" class="cta-link">Get listed now.</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logos Section -->
+    <section class="logos">
+        <div class="container">
+            <h2 class="logos-title">Trusted by students from India's top institutions</h2>
+            <div class="scrolling-logos">
+                <div class="logos-slide">
+                    <span>IIT Bombay</span>
+                    <span>IIM Ahmedabad</span>
+                    <span>IIT Delhi</span>
+                    <span>VIT Vellore</span>
+                    <span>SRM University</span>
+                    <span>Manipal University</span>
+                    <span>BITS Pilani</span>
+                    <!-- Duplicate for seamless scroll -->
+                    <span>IIT Bombay</span>
+                    <span>IIM Ahmedabad</span>
+                    <span>IIT Delhi</span>
+                    <span>VIT Vellore</span>
+                    <span>SRM University</span>
+                    <span>Manipal University</span>
+                    <span>BITS Pilani</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <h2 class="section-title">The Clearer Path to Higher Education</h2>
+                <p class="section-subtitle">We provide the tools and transparency you need to navigate one of life's biggest decisions.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in-up" data-tilt>
+                    <div class="feature-icon"><i class="fas fa-user-secret"></i></div>
+                    <h3 class="feature-title">True Anonymity</h3>
+                    <p class="feature-description">Share your real experience. Our system ensures your identity is protected, so you can be completely honest.</p>
+                </div>
+                <div class="feature-card fade-in-up" data-tilt>
+                    <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                    <h3 class="feature-title">AI-Powered Summaries</h3>
+                    <p class="feature-description">Don't read hundreds of reviews. Our AI analyzes all feedback to give you a clear summary of pros and cons.</p>
+                </div>
+                <div class="feature-card fade-in-up" data-tilt>
+                    <div class="feature-icon"><i class="fas fa-check-double"></i></div>
+                    <h3 class="feature-title">Verified Students</h3>
+                    <p class="feature-description">Get insights you can trust from current students and recent alumni, providing a complete and relevant picture.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Ready to Share Your Story?</h2>
+                <p class="section-subtitle">Help thousands of prospective students by sharing your genuine college experience. Your review makes a difference.</p>
+                <a href="register-student.html" class="btn btn-primary" style="margin-top: 1rem; padding: 1rem 2rem; font-size: 1.1rem;">
+                    <i class="fas fa-pen-nib"></i> Write Your Anonymous Review
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <a href="#" class="logo" style="font-size: 2rem;">UniSach</a>
+                    <p style="color: var(--text-muted); margin-top: 1rem;">The future of transparent education feedback.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>For Students</h3>
+                    <a href="#">Search Colleges</a>
+                    <a href="register-student.html">Write a Review</a>
+                    <a href="login.html">Login</a>
+                </div>
+                <div class="footer-section">
+                    <h3>For Institutes</h3>
+                    <a href="register-institute.html">Get Listed</a>
+                    <a href="#">Admin Login</a>
+                    <a href="#">Benefits</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <a href="#">About Us</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 UniSach. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- External Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/search.js"></script>
+</body>
+</html>

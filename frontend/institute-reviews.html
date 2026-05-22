@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institute Reviews - UniSach</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/reviews.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container container">
+            <a href="index.html" class="logo">UniSach</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register-student.html" class="btn btn-primary">Write a Review</a></li>
+            </ul>
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Institute Info -->
+    <section class="institute-hero">
+        <div class="animated-bg">
+            <div class="blob blob1"></div>
+            <div class="blob blob2"></div>
+        </div>
+        <div class="container">
+            <!-- Institute Header -->
+            <div class="institute-header" id="institute-header">
+                <!-- Will be populated by JavaScript -->
+            </div>
+
+
+        </div>
+    </section>
+
+
+
+    <!-- Institute Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="review-summary" id="review-summary">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Student Reviews</h2>
+                <p class="section-subtitle">What current and former students are saying about their experience</p>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="filter-section">
+                <div class="filter-bar">
+                    <h3>Filter by Category</h3>
+                    <div class="filter-tabs">
+                        <!-- Filter tabs will be populated dynamically by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="write-review-section">
+                    <div class="review-cta">
+                        <h4>Share Your Experience</h4>
+                        <p>Help future students make informed decisions</p>
+                        <a href="student-reviews.html" class="btn btn-primary btn-large">
+                            <i class="fas fa-pen-nib"></i>
+                            Write a Review
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews List -->
+            <div class="reviews-list" id="reviews-list">
+                <!-- Will be populated by JavaScript -->
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <a href="index.html" class="logo" style="font-size: 2rem;">UniSach</a>
+                    <p style="color: var(--text-muted); margin-top: 1rem;">The future of transparent education feedback.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>For Students</h3>
+                    <a href="register-student.html">Write a Review</a>
+                    <a href="login.html">Login</a>
+                </div>
+                <div class="footer-section">
+                    <h3>For Institutes</h3>
+                    <a href="register-institute.html">Get Listed</a>
+                    <a href="#">Benefits</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <a href="#">About Us</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 UniSach. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- External Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/institute-reviews.js"></script>
+</body>
+</html>

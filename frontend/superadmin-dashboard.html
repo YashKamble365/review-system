@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin - UniSach</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js for Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="super-admin-dashboard-page">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo logo-full">UniSach</a>
+            <a href="index.html" class="logo logo-collapsed">US</a>
+        </div>
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                        <i class="fas fa-tachometer-alt"></i> <span class="nav-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#analytics" class="nav-link" data-page="analytics">
+                        <i class="fas fa-chart-line"></i> <span class="nav-text">Platform Analytics</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#institutes" class="nav-link" data-page="institutes">
+                        <i class="fas fa-university"></i> <span class="nav-text">Institutes</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">SA</div>
+                <div class="user-info">
+                    <h4>Super Admin</h4>
+                    <p>Platform Owner</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Page (Approvals) -->
+        <section id="dashboard" class="page active">
+            <div class="page-header">
+                <h1 class="page-title">Dashboard</h1>
+            </div>
+            
+            <div class="card-grid">
+                <div class="stat-card">
+                    <span class="stat-card-title">Total Institutes</span>
+                    <p class="stat-card-value">0</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-card-title">Total Students</span>
+                    <p class="stat-card-value">0</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-card-title">Total Reviews</span>
+                    <p class="stat-card-value">0</p>
+                </div>
+                 <div class="stat-card">
+                    <span class="stat-card-title">Pending Approvals</span>
+                    <p class="stat-card-value">0</p>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <div class="table-header">
+                    <h2 class="table-title">Pending Institute Approvals</h2>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Institute Name</th>
+                            <th>Location</th>
+                            <th>Admin Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pending-institutes-tbody">
+                        <!-- Data will be dynamically inserted here by dashboard.js -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Analytics Page -->
+        <section id="analytics" class="page">
+            <div class="page-header">
+                <h1 class="page-title">Platform Analytics</h1>
+            </div>
+            <div class="card-grid">
+                <div class="chart-container" style="grid-column: 1 / -1;">
+                    <h3 class="table-title">Institute Registrations</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="instituteGrowthChart"></canvas>
+                    </div>
+                </div>
+                 <div class="chart-container" style="grid-column: 1 / -1;">
+                    <h3 class="table-title">Student Sign-ups</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="studentGrowthChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Institutes Page -->
+        <section id="institutes" class="page">
+            <div class="page-header">
+                <h1 class="page-title">Manage Institutes</h1>
+            </div>
+             <div class="table-container">
+                <div class="table-header">
+                    <h2 class="table-title">All Registered Institutes</h2>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Institute Name</th>
+                            <th>Location</th>
+                            <th>Admin Email</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="all-institutes-tbody">
+                        <!-- Data will be dynamically inserted here by dashboard.js -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Review Institute Modal -->
+    <div class="modal-overlay" id="review-institute-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Review Institute Details</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="institute-details-content">
+                <div class="detail-group">
+                    <span class="detail-label">Institute Name</span>
+                    <p class="detail-value" data-field="name"></p>
+                </div>
+                 <div class="detail-group">
+                    <span class="detail-label">Location</span>
+                    <p class="detail-value" data-field="location"></p>
+                </div>
+                 <div class="detail-group">
+                    <span class="detail-label">Website</span>
+                    <p class="detail-value"><a href="#" target="_blank" data-field="website"></a></p>
+                </div>
+                <div class="detail-group">
+                    <span class="detail-label">Admin Contact</span>
+                    <p class="detail-value" data-field="adminEmail"></p>
+                </div>
+                 <div class="detail-group">
+                    <span class="detail-label">Description</span>
+                    <p class="detail-value" data-field="description"></p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger reject-btn" data-id="">Reject</button>
+                <button type="button" class="btn btn-success approve-btn" data-id="">Approve</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- External Script -->
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>

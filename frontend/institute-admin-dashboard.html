@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - UniSach</title>
+    <!-- Links -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="js/chart.js"></script>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="institute-admin-dashboard-page">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo logo-full">UniSach</a>
+            <a href="index.html" class="logo logo-collapsed">US</a>
+        </div>
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                        <i class="fas fa-tachometer-alt"></i> <span class="nav-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#analytics" class="nav-link" data-page="analytics">
+                        <i class="fas fa-chart-pie"></i> <span class="nav-text">Analytics</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#reviews" class="nav-link" data-page="reviews">
+                        <i class="fas fa-star"></i> <span class="nav-text">All Reviews</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#departments" class="nav-link" data-page="departments">
+                        <i class="fas fa-building"></i> <span class="nav-text">Departments</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#faculty" class="nav-link" data-page="faculty">
+                        <i class="fas fa-chalkboard-teacher"></i> <span class="nav-text">Faculty</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#students" class="nav-link" data-page="students">
+                        <i class="fas fa-user-graduate"></i> <span class="nav-text">Students</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar"></div>
+                <div class="user-info">
+                    <h4></h4>
+                    <p>Admin</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Page -->
+        <section id="dashboard" class="page active">
+            <div class="page-header">
+                <h1 class="page-title">Dashboard</h1>
+                <div class="filter-group">
+                    <label for="department-filter-dash">Data for:</label>
+                    <select id="department-filter-dash" class="filter-select">
+                        <option value="all">Entire Institute</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="card-grid">
+                <div class="stat-card">
+                    <div class="stat-card-header"><span class="stat-card-title">Total Reviews</span><i class="fas fa-star stat-card-icon"></i></div>
+                    <p class="stat-card-value">0</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header"><span class="stat-card-title">Average Rating</span><i class="fas fa-star-half-alt stat-card-icon"></i></div>
+                    <p class="stat-card-value">0 / 5</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header"><span class="stat-card-title">Departments</span><i class="fas fa-building stat-card-icon"></i></div>
+                    <p class="stat-card-value">0</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header"><span class="stat-card-title">Faculty Members</span><i class="fas fa-chalkboard-teacher stat-card-icon"></i></div>
+                    <p class="stat-card-value">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- === UPDATED: Analytics Page Content === -->
+        <section id="analytics" class="page">
+             <div class="page-header">
+                <h1 class="page-title">Analytics</h1>
+                 <div class="filter-group">
+                    <label for="department-filter-analytics">Data for:</label>
+                    <select id="department-filter-analytics" class="filter-select">
+                        <option value="all">Entire Institute</option>
+                    </select>
+                </div>
+            </div>
+            <div class="card-grid">
+                <div class="chart-container">
+                    <canvas id="ratingsDistributionChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="reviewsByCategoryChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Page -->
+        <section id="reviews" class="page">
+            <div class="page-header">
+                <h1 class="page-title">All Reviews</h1>
+                <div class="filter-group">
+                    <label for="review-category-filter">Filter by Category:</label>
+                    <select id="review-category-filter" class="filter-select">
+                        <option value="all">All Categories</option>
+                        <option value="institute">Institute</option>
+                        <option value="faculty">Faculty</option>
+                        <option value="placements">Placements</option>
+                        <option value="campus-life">Campus Life</option>
+                        <option value="infrastructure">Infrastructure</option>
+                    </select>
+                </div>
+            </div>
+            <div class="reviews-container">
+                <div class="reviews-summary">
+                    <div class="summary-card">
+                        <h3>Total Reviews</h3>
+                        <p id="total-reviews-count">0</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Average Rating</h3>
+                        <p id="average-rating-display">0/5</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>This Month</h3>
+                        <p id="monthly-reviews-count">0</p>
+                    </div>
+                </div>
+                <div class="reviews-list" id="reviews-list">
+                    <p style="text-align: center; padding: 2rem; color: var(--text-muted);">Loading reviews...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Departments Page -->
+        <section id="departments" class="page">
+            <div class="page-header"><h1 class="page-title">Manage Departments</h1></div>
+            <div class="table-container">
+                <div class="table-header">
+                    <h2 class="table-title">All Departments</h2>
+                    <button class="btn btn-primary" id="add-department-btn"><i class="fas fa-plus"></i> Add Department</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Department Name</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="departments-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Faculty Page -->
+        <section id="faculty" class="page">
+            <div class="page-header"><h1 class="page-title">Manage Faculty</h1></div>
+             <div class="table-container">
+                <div class="table-header">
+                    <h2 class="table-title">All Faculty</h2>
+                    <button class="btn btn-primary" id="add-faculty-btn"><i class="fas fa-plus"></i> Add Faculty</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Faculty Name</th>
+                            <th>Department</th>
+                            <th>Subject</th>
+                            <th>Year</th>
+                            <th>Semester</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="faculty-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- Students Page -->
+        <section id="students" class="page">
+            <div class="page-header"><h1 class="page-title">Manage Students</h1></div>
+             <div class="table-container">
+                <div class="table-header"><h2 class="table-title">All Students</h2></div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Year</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="students-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="department-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Add New Department</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form class="modal-form" id="department-form">
+                <div class="form-group">
+                    <label for="dept-name">Department Name</label>
+                    <input type="text" id="dept-name" placeholder="e.g., Computer Science" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Department</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="faculty-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Add New Faculty</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form class="modal-form" id="faculty-form">
+                <div class="form-group">
+                    <label for="faculty-name">Faculty Name</label>
+                    <input type="text" id="faculty-name" required>
+                </div>
+                 <div class="form-group">
+                    <label for="faculty-subject">Subject</label>
+                    <input type="text" id="faculty-subject" required>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="faculty-dept">Department</label>
+                        <select id="faculty-dept" required>
+                            <option value="" disabled selected>Select Department</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="faculty-year">Year</label>
+                        <select id="faculty-year" required>
+                            <option value="" disabled selected>Select Year</option>
+                            <option value="First Year">First Year</option>
+                            <option value="Second Year">Second Year</option>
+                            <option value="Third Year">Third Year</option>
+                            <option value="Fourth Year">Fourth Year</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="faculty-sem">Semester</label>
+                    <select id="faculty-sem" required>
+                        <option value="" disabled selected>Select Semester</option>
+                        <option value="Sem 1">Sem 1</option>
+                        <option value="Sem 2">Sem 2</option>
+                        <option value="Sem 3">Sem 3</option>
+                        <option value="Sem 4">Sem 4</option>
+                        <option value="Sem 5">Sem 5</option>
+                        <option value="Sem 6">Sem 6</option>
+                        <option value="Sem 7">Sem 7</option>
+                        <option value="Sem 8">Sem 8</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Faculty</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
